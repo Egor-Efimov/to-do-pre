@@ -52,12 +52,19 @@ function createItem(item) {
   });
 
   editButton.addEventListener('click', () => {
-    textElement.setAttribute('contenteditable', 'true');
+    textElement.contentEditable = true;
     textElement.focus();
   });
 
+  textElement.addEventListener('keydown', (event) => {
+    if (event.key === 'Enter') {
+      event.preventDefault();
+      textElement.blur();
+    }
+  });
+
   textElement.addEventListener('blur', () => {
-    textElement.setAttribute('contenteditable', 'false');
+    textElement.contentEditable = false;
 
     const items = getTasksFromDOM();
     saveTasks(items);
